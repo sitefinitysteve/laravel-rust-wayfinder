@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- Require Laravel Rust 0.7. Upgrade the application and this package together.
+
 ## 0.5.1 – 2026-12-24
 
 ### Documentation

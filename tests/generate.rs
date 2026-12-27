@@ -459,7 +459,12 @@ async fn a_generated_file_listed_in_decomposed_form_is_not_stale() {
     let actions = dir.path().join("resources/js/actions/generate");
     let decomposed = actions.join("gru\u{308}\u{df}e.ts");
     fs::rename(actions.join("grüße.ts"), &decomposed).unwrap();
-    fs::copy(&decomposed, actions.join("grüße.ts")).unwrap();
+    // On normalization-insensitive volumes both spellings already name the same file.
+    // Copying it onto itself would truncate the generated action.
+    let composed = actions.join("grüße.ts");
+    if !composed.try_exists().unwrap() {
+        fs::copy(&decomposed, composed).unwrap();
+    }
 
     app.command("wayfinder:generate --check").await.assert_successful();
     app.command("wayfinder:generate")
